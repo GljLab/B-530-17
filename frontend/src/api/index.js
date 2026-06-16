@@ -246,6 +246,30 @@ const api = {
     longTermList: (params) => request.get('/park/property/vacancy/longTerm', { params }),
     recordReason: (data) => request.post('/park/property/vacancy/reason', data),
     exportList: () => request.get('/park/property/vacancy/export')
+  },
+
+  parkParking: {
+    list: (params) => request.get('/park/parking/list', { params }),
+    getById: (id) => request.get(`/park/parking/${id}`),
+    add: (data) => request.post('/park/parking', data),
+    update: (data) => request.put('/park/parking', data),
+    delete: (id) => request.delete(`/park/parking/${id}`),
+    batchDelete: (ids) => request.delete('/park/parking/batch', { data: ids }),
+    changeStatus: (id, status, reason) => request.put('/park/parking/status', null, { params: { id, status, reason } }),
+    batchChangeStatus: (ids, status, reason) => request.put('/park/parking/status/batch', ids, { params: { status, reason } }),
+    getStatusLogs: (spaceId) => request.get(`/park/parking/statusLog/${spaceId}`),
+    previewBatch: (data) => request.post('/park/parking/batch/preview', data),
+    batchCreate: (data) => request.post('/park/parking/batch', data),
+    export: (params) => request.get('/park/parking/export', { params }),
+    stats: () => request.get('/park/parking/stats'),
+    getTemplate: () => request.get('/park/parking/template', { responseType: 'blob' }),
+    importData: (file) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return request.post('/park/parking/import', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      })
+    }
   }
 }
 

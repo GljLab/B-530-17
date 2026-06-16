@@ -137,6 +137,36 @@ const routes = [
         meta: { title: '楼层详情', icon: 'Grid', permission: 'park:floor:list', hidden: true }
       },
       {
+        path: 'park/parking',
+        name: 'ParkParking',
+        component: () => import('@/views/park/ParkingList.vue'),
+        meta: { title: '车位管理', icon: 'Van', permission: 'park:parking:list' }
+      },
+      {
+        path: 'park/parking/detail/:id',
+        name: 'ParkParkingDetail',
+        component: () => import('@/views/park/ParkingDetail.vue'),
+        meta: { title: '车位详情', icon: 'Van', permission: 'park:parking:list', hidden: true }
+      },
+      {
+        path: 'park/parking/add',
+        name: 'ParkParkingAdd',
+        component: () => import('@/views/park/ParkingForm.vue'),
+        meta: { title: '新增车位', icon: 'Van', permission: 'park:parking:add', hidden: true }
+      },
+      {
+        path: 'park/parking/edit/:id',
+        name: 'ParkParkingEdit',
+        component: () => import('@/views/park/ParkingForm.vue'),
+        meta: { title: '编辑车位', icon: 'Van', permission: 'park:parking:edit', hidden: true }
+      },
+      {
+        path: 'park/parking/stats',
+        name: 'ParkParkingStats',
+        component: () => import('@/views/park/ParkingStats.vue'),
+        meta: { title: '车位统计', icon: 'DataLine', permission: 'park:parking:stats' }
+      },
+      {
         path: 'system/user',
         name: 'SystemUser',
         component: () => import('@/views/system/User.vue'),
