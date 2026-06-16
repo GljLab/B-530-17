@@ -67,6 +67,16 @@
             <span>业主统计</span>
           </el-menu-item>
           
+          <el-menu-item index="/park/parking" v-if="hasPermission('park:parking:list')">
+            <el-icon><Van /></el-icon>
+            <span>车位管理</span>
+          </el-menu-item>
+          
+          <el-menu-item index="/park/parking/stats" v-if="hasPermission('park:parking:stats')">
+            <el-icon><DataLine /></el-icon>
+            <span>车位统计</span>
+          </el-menu-item>
+          
           <el-menu-item index="/park/transfer" v-if="hasPermission('park:transfer:list')">
             <el-icon><Switch /></el-icon>
             <span>房产转让</span>
@@ -173,7 +183,7 @@ import {
   HomeFilled, Setting, User, Avatar, Menu, Lock,
   Expand, Fold, ArrowDown, SwitchButton,
   OfficeBuilding, Grid, DataAnalysis, House, DataLine, UserFilled,
-  Switch, CircleCheck, PriceTag
+  Switch, CircleCheck, PriceTag, Van
 } from '@element-plus/icons-vue'
 
 const route = useRoute()
@@ -197,6 +207,8 @@ const hasParkPermission = computed(() => {
          hasPermission('park:property:stats') ||
          hasPermission('park:owner:list') ||
          hasPermission('park:owner:stats') ||
+         hasPermission('park:parking:list') ||
+         hasPermission('park:parking:stats') ||
          hasPermission('park:transfer:list') ||
          hasPermission('park:transfer:audit') ||
          hasPermission('park:tag:list')

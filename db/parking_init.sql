@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+SET CHARACTER SET utf8mb4;
 -- =============================================
 -- 车位表
 -- =============================================
@@ -50,47 +52,47 @@ CREATE TABLE IF NOT EXISTS park_parking_space_status_log (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='车位状态变更日志表';
 
 -- =============================================
--- 车位管理菜单
+-- 车位管理菜单（ID: 600-617）
 -- =============================================
 INSERT INTO sys_menu (id, menu_name, parent_id, order_num, path, component, perms, menu_type, visible, status, icon) VALUES
-(200, '车位管理', 100, 5, '/park/parking', 'park/ParkingList', 'park:parking:list', 1, 1, 1, 'Van'),
-(201, '车位统计', 100, 6, '/park/parking/stats', 'park/ParkingStats', 'park:parking:stats', 1, 1, 1, 'DataLine');
+(600, '车位管理', 100, 13, '/park/parking', 'park/ParkingList', 'park:parking:list', 1, 1, 1, 'Van'),
+(601, '车位统计', 100, 14, '/park/parking/stats', 'park/ParkingStats', 'park:parking:stats', 1, 1, 1, 'DataLine');
 
 -- 车位管理按钮权限
 INSERT INTO sys_menu (id, menu_name, parent_id, order_num, path, component, perms, menu_type, visible, status, icon) VALUES
-(210, '车位查询', 200, 1, '', NULL, 'park:parking:query', 2, 1, 1, NULL),
-(211, '车位新增', 200, 2, '', NULL, 'park:parking:add', 2, 1, 1, NULL),
-(212, '车位修改', 200, 3, '', NULL, 'park:parking:edit', 2, 1, 1, NULL),
-(213, '车位删除', 200, 4, '', NULL, 'park:parking:delete', 2, 1, 1, NULL),
-(214, '车位批量创建', 200, 5, '', NULL, 'park:parking:batchAdd', 2, 1, 1, NULL),
-(215, '车位导入', 200, 6, '', NULL, 'park:parking:import', 2, 1, 1, NULL),
-(216, '车位导出', 200, 7, '', NULL, 'park:parking:export', 2, 1, 1, NULL),
-(217, '车位状态变更', 200, 8, '', NULL, 'park:parking:changeStatus', 2, 1, 1, NULL);
+(610, '车位查询', 600, 1, '', NULL, 'park:parking:query', 2, 1, 1, NULL),
+(611, '车位新增', 600, 2, '', NULL, 'park:parking:add', 2, 1, 1, NULL),
+(612, '车位修改', 600, 3, '', NULL, 'park:parking:edit', 2, 1, 1, NULL),
+(613, '车位删除', 600, 4, '', NULL, 'park:parking:delete', 2, 1, 1, NULL),
+(614, '车位批量创建', 600, 5, '', NULL, 'park:parking:batchAdd', 2, 1, 1, NULL),
+(615, '车位导入', 600, 6, '', NULL, 'park:parking:import', 2, 1, 1, NULL),
+(616, '车位导出', 600, 7, '', NULL, 'park:parking:export', 2, 1, 1, NULL),
+(617, '车位状态变更', 600, 8, '', NULL, 'park:parking:changeStatus', 2, 1, 1, NULL);
 
 -- 超级管理员拥有车位管理所有权限
 INSERT INTO sys_role_menu (role_id, menu_id) VALUES
-(1, 200), (1, 201),
-(1, 210), (1, 211), (1, 212), (1, 213), (1, 214), (1, 215), (1, 216), (1, 217);
+(1, 600), (1, 601),
+(1, 610), (1, 611), (1, 612), (1, 613), (1, 614), (1, 615), (1, 616), (1, 617);
 
 -- 物业管理员拥有车位管理所有权限
 INSERT INTO sys_role_menu (role_id, menu_id) VALUES
-(3, 200), (3, 201),
-(3, 210), (3, 211), (3, 212), (3, 213), (3, 214), (3, 215), (3, 216), (3, 217);
+(3, 600), (3, 601),
+(3, 610), (3, 611), (3, 612), (3, 613), (3, 614), (3, 615), (3, 616), (3, 617);
 
 -- 物业经理：浏览所有车位、更新状态与属性、批量创建、导出数据，不可删除车位、不可修改产权证号与购买价格
 INSERT INTO sys_role_menu (role_id, menu_id) VALUES
-(4, 200), (4, 201),
-(4, 210), (4, 212), (4, 214), (4, 216), (4, 217);
+(4, 600), (4, 601),
+(4, 610), (4, 612), (4, 614), (4, 616), (4, 617);
 
 -- 客服人员：浏览车位、搜索筛选、更新备注
 INSERT INTO sys_role_menu (role_id, menu_id) VALUES
-(5, 200), (5, 201),
-(5, 210);
+(5, 600), (5, 601),
+(5, 610);
 
 -- 财务人员：查看车位收费信息、产权与租金数据、导出财务数据
 INSERT INTO sys_role_menu (role_id, menu_id) VALUES
-(6, 200), (6, 201),
-(6, 210), (6, 216);
+(6, 600), (6, 601),
+(6, 610), (6, 616);
 
 -- =============================================
 -- 初始化测试车位数据
